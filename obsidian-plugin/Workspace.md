@@ -22,11 +22,12 @@ Everything theory.md adds to Obsidian's window that other notes don't cover.
 
 **UI-3.** The compile button's state, checked in this order:
 1. **Hidden**: the vault isn't set up, or the bar is turned off.
-2. **Compiling…**: a compile runs. Tooltip: "A compile is running. Click to follow it."
-3. **Set up Compile**: no project folder is set. Tooltip: "Choose the project folder this model compiles into."
-4. **Compile**: revisions are pending. A badge shows how many, in the accent colour. Tooltip: "Compile N new revisions into the code."
-5. **Last compile failed**: nothing is pending and the newest report failed. Tooltip: "Click to see what went wrong."
-6. **Up to date**: nothing to do. Tooltip: "Every committed revision is compiled." followed by "Commit changes to the model to compile them." when no file has uncommitted changes.
+2. **Checking the model…**: the question pass runs (CMP-99). Tooltip: "Claude is reading the model for questions before it reads the code."
+3. **Compiling…**: a compile runs. Tooltip: "A compile is running. Click to follow it."
+4. **Set up Compile**: no project folder is set. Tooltip: "Choose the project folder this model compiles into."
+5. **Compile**: revisions are pending. A badge shows how many, in the accent colour. Tooltip: "Compile N new revisions into the code."
+6. **Last compile failed**: nothing is pending and the newest report failed. Tooltip: "Click to see what went wrong."
+7. **Up to date**: nothing to do. Tooltip: "Every committed revision is compiled." followed by "Commit changes to the model to compile them." when no file has uncommitted changes.
 
 **UI-4.** When files have uncommitted changes, the tooltip adds that they won't be compiled.
 
@@ -126,7 +127,7 @@ Why: the engineer must see at a glance what is unsigned and what the code doesn'
 
 ## Compile History
 
-**UI-16.** Beside commit history in the right sidebar should show list of compiles along with when, by who and total amount of token spent in that compile. 
+**UI-16.** Beside commit history in the right sidebar, the compile history lists every compile: when, by whom, and its estimated cost (REP-57), compile and build together. Hovering the cost shows the compile and build apart, and their four token parts.
 
 **UI-18.** Each compile in that list shows the state of its pull requests: none, draft, open, merged or closed. With several repositories, it shows each one. The states refresh as REP-34 in [[Compile report]] says.
 

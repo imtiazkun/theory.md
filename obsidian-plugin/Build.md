@@ -74,7 +74,7 @@ When nothing is left to build, it says "Every issue of this compile is built." W
 
 **BLD-19.** Claude runs as CMP-14 says, in the issue's repository, with no chat. It uses the agent, model and effort in the Build row of [[Settings]] (CFG-41), and the permission mode and allowed commands from [[Settings]]. Unlike a compile, it may write files and run commands. Permission requests work as CMP-27 to CMP-35 say.
 
-**BLD-20.** For each issue, Claude receives the snapshot, the issue's repository, number, title and body, the rule IDs it covers, and the branch it is on.
+**BLD-20.** For each issue, Claude receives the snapshot, the issue's repository, number, title and body, the rule IDs it covers, its Where (CMP-107), and the branch it is on. Claude is told to start from the Where, and to search only for what it doesn't cover.
 
 **BLD-21.** Claude must follow these rules in every build:
 - The model is read-only. Writing to the model is forbidden.
@@ -88,6 +88,8 @@ When nothing is left to build, it says "Every issue of this compile is built." W
 - Claude commits on the branch the plugin checked out. Claude never creates, switches, merges or pushes branches, and never touches GitHub.
 
 ## When something goes wrong
+
+**BLD-29.** Claude is told to cite the rule ID in a short comment beside the code that follows it, like `// The welcome note says what to do first (SET-10).`, and to name tests after the rules they check. It cites a rule where the code would surprise a reader without it, not on every line. Why: the rule map (CMP-93) finds only rules the code cites, and a cited rule takes the next compile straight to the code.
 
 **BLD-22.** When an issue fails, the build stops and asks the engineer what to do:
 - **Retry** builds the issue again on the same branch.

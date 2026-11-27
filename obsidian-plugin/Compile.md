@@ -52,6 +52,53 @@ These checks run in this order. When one fails, the compile doesn't start and th
 
 **CMP-89.** Compile always deletes the code snapshot when it ends, whatever the outcome.
 
+## Rule map
+
+**CMP-92.** Before Claude runs, the plugin lists the changed rules: every rule ID defined on a line the diff adds, removes or changes, like `**CMP-84.**`. A rule whose paragraph changed counts, even when the ID's own line didn't. Rule IDs only mentioned in passing, like "(see PULL-13)", don't count.
+
+**CMP-93.** The plugin searches the code snapshot for each changed rule ID, as a whole word, in files git tracks. Each hit is a file and line, like `obsidian-plugin/src/compile.ts:433`. The search never changes a repository (CMP-85).
+
+**CMP-94.** Claude receives the rule map with the prompt (CMP-10):
+- each changed rule ID with its hits, at most 20 per rule, in the order they appear in the code
+- "Not found in the code" for a rule with no hits
+
+The map holds at most 500 hits in total. When there are more, each rule keeps its first hits, and the map says how many were left out.
+
+**CMP-95.** Claude is told that the map is a starting point, not the whole truth: a hit may be an unrelated mention, and code may follow a rule without citing its ID. Claude opens the files in the map before searching on its own. Why: most of a compile's cost is Claude searching for code it could have been pointed at.
+
+## Scope
+
+**CMP-96.** A compile's scope is the set of repositories it may plan work in:
+- each repository whose model folder holds a changed note (REPO-2)
+- every repository, when a changed rule (CMP-92) sits in a note outside every model folder, like `Index.md`. Other changes to such a note, like a reworded introduction, don't widen the scope.
+- in a recompile, also each repository of an earlier issue that is still open (CMP-76)
+
+Hidden notes and the root Instructions never widen the scope, because they're never sent (INV-13, UI-22).
+
+**CMP-97.** Claude receives the scope with the prompt (CMP-10). Claude may read code outside the scope to understand how the repositories connect, but plans issues only inside it. When Claude finds work needed outside the scope, it asks a question naming the notes that should say so. Why: a model folder describes its repository only (REPO-2), so work another repository needs must be written in that repository's notes first.
+
+**CMP-98.** CMP-70 also checks that every issue's repository is in the scope. A plan that breaks this fails as CMP-17 says.
+
+## Questions first
+
+**CMP-99.** Before the compile proper, a question pass runs. It gets the snapshot, the pending revisions and the diff (CMP-10), but no code: it runs in the snapshot and can't read the code snapshot. It uses the Check row of [[Settings]] (CFG-46). It answers only with questions, each with the notes it refers to and anchors, and with whether the pending revisions change what the code must do: "some" or "none", with one sentence why. It plans nothing. Why: a question that needs only the model is cheap to find, and every question found after Claude read the code costs a full recompile.
+
+**CMP-100.** The question pass asks only what the model leaves unclear, incomplete or contradictory, as CMP-12 says. It never asks about the code, and never asks for a choice the model already made. When it has no questions, the compile proper starts at once, in the same report.
+
+**CMP-101.** When the question pass has questions, the compile stops before the compile proper. The report's status is "Questions". The marker doesn't move. Notice: "Claude has N questions about the model. Answer them, commit, and compile again." (singular: "1 question"). Why: Claude never read the code, so nothing is compiled, and the revisions stay pending.
+
+**CMP-102.** A report with status "Questions" offers "Compile anyway". It runs the compile proper with the same revisions, without a new question pass. Its questions go to Claude with the prompt, so Claude doesn't ask them again. Why: some questions can wait, and the engineer decides that, not the plugin.
+
+**CMP-103.** The compile proper may still ask questions (CMP-12). Questions that need the code to find are expected there.
+
+**CMP-104.** The question pass counts as a compile for one-at-a-time (CMP-3), Cancel (CMP-24) and the model checks (INV-5, INV-6, INV-12). A cancelled or failed question pass leaves the marker where it is.
+
+**CMP-105.** "Ask questions first" is a toggle in [[Settings]], on by default (CFG-47). When it's off, no question pass runs.
+
+**CMP-109.** When the question pass has no questions and says "none", and the plugin confirms the change is wording only (CMP-110), the compile proper doesn't run. The compile ends as nothing to build (CMP-71). The marker moves. The report says "Claude found nothing in these revisions that the code must change: {sentence}" and offers "Compile anyway" (CMP-102). Why: a reworded reason or a fixed typo must not pay for reading the code. Compile anyway is there for when Claude is wrong.
+
+**CMP-110.** The plugin counts a change as wording only when no rule ID was added or removed, no front matter changed, and every change inside a rule's paragraph comes after its "Why:". Changes outside every rule, like an introduction, count as wording too. When the change isn't wording only, a "none" from the question pass is ignored, and the compile proper runs. Why: Claude may misjudge a change, and a skipped compile marks revisions compiled that the code never followed. A reason can be reworded safely, but a changed rule always gets the code read.
+
 ## What Claude receives
 
 **CMP-10.** Claude receives:
@@ -59,12 +106,21 @@ These checks run in this order. When one fails, the compile doesn't start and th
 - the git repositories in the project folder (or that the folder is a single repository, or has none yet)
 - the last compiled revision, or the statement that this is the first compile
 - every pending revision, oldest first: hash, author, date and subject
-- the diff from the marker to the latest commit, with a summary of changed files (a recompile starts it at the earlier compile's start and also gets its open issues, CMP-76)
+- the diff from the marker to the latest commit, with a summary of changed files. Each change is shown with the whole section it sits in, from the heading above it to the next heading of the same or a higher level. (A recompile starts it at the earlier compile's start and also gets its open issues, CMP-76.)
 - the path of the code snapshot, and for each repository the branch and commit it was taken from, like "server: main at 098e623"
 
 On the first compile the diff starts from an empty model.
 
-**CMP-11.** The diff is cut at 200,000 characters. Why: it keeps the prompt within reach of the model. Claude can read the full model from the snapshot.
+**CMP-11.** The diff is cut at 200,000 characters. When the diff with whole sections is longer than that, the plugin sends it with three lines around each change instead, and cuts that if it is still too long. Why: Claude can read the full model from the snapshot, and a whole section usually saves opening the note.
+
+## Fixed context
+
+**CMP-106.** The prompt holds the text Claude would otherwise read at the start of every compile:
+- the root `Index.md`
+- for each repository in the scope (CMP-96), its `AGENTS.md` and `CLAUDE.md` from the code snapshot, when they exist
+- for each repository in the scope, its files git tracks, as a list of paths, at most 300 per repository. A longer list is cut, and says how many paths were left out.
+
+Fixed context is cut at 60,000 characters in all. Whatever is cut is named by path, so Claude can still read it. Claude is told not to read these files again. Why: each tool call sends the whole conversation again, so a file read in the first step is paid for in every step after it.
 
 ## What Claude is told
 
@@ -77,7 +133,7 @@ Claude must follow these rules:
 - When the model is unclear, incomplete or contradicts itself, Claude asks a question naming the notes. Claude never guesses. Claude carries on with the parts that are clear.
 - Claude reads the code only in the code snapshot (CMP-84). It is each repository's default branch as `origin` has it. Claude never changes a file anywhere.
 - Notes at the model root describe the whole system. Notes in a folder named after a repository describe that repository only.
-- Before planning work in a repository, Claude reads its `AGENTS.md` (and `CLAUDE.md`, if there is one) and `instructions.md` in that repository's model folder, so the issues fit how that repository is built and tested.
+- Before planning work in a repository, Claude follows its `AGENTS.md` and `CLAUDE.md`, given in the prompt (CMP-106), and `instructions.md` in that repository's model folder, so the issues fit how that repository is built and tested.
 - Claude plans one issue or an epic, as CMP-59 to CMP-62 say.
 - Every issue says what to build and why, in the model's words. It lists the rule IDs it covers. Those rules are its acceptance criteria.
 - Every issue changes exactly one repository.
@@ -86,6 +142,8 @@ Claude must follow these rules:
 - A problem that comes from the model carries anchors: the note, the heading and a quote copied exactly from the note, under 200 characters.
 - Claude reports failed when it can't plan the work.
 - Claude never creates issues, branches or pull requests, and never touches GitHub.
+- Claude reads only the lines it needs of a file longer than 400 lines, starting from the rule map (CMP-94) or a search. It reads a long file in full only when the lines it needs are spread across it, and never reads the same lines twice. Why: a long file read in full is paid for in every later step.
+- An issue's body says what changes and why, in the model's words, in at most 150 words. It lists the rule IDs it covers and never repeats their text. Why: Build reads the rules from the snapshot (BLD-20), and every word Claude writes costs about five times a word it reads.
 
 ## How Claude runs
 
@@ -130,17 +188,21 @@ These rules apply to [[Build]]. A compile never asks, because it only reads (CMP
 
 ## Claude's answer
 
-**CMP-15.** Claude answers in a fixed shape: status (succeeded or failed), summary, the plan, questions with the notes they refer to, and problems with anchors. The plan is one issue, an epic with its sub-issues in build order, or empty when the code already matches the model. Each issue has a repository, a title, a body, the rule IDs it covers and a short name. In a recompile, an issue may also name the earlier issue it continues and say what changed (CMP-77, CMP-79).
+**CMP-15.** Claude answers in a fixed shape: status (succeeded or failed), summary, the plan, questions with the notes they refer to, and problems with anchors. The plan is one issue, an epic with its sub-issues in build order, or empty when the code already matches the model. Each issue has a repository, a title, a body, the rule IDs it covers, a short name and a Where (CMP-107). In a recompile, an issue may also name the earlier issue it continues and say what changed (CMP-77, CMP-79).
 
 ## The plan
 
-**CMP-59.** A plan is one issue when all its work changes one repository and carries one intent. Otherwise it is an epic, with one sub-issue for each repository and intent. Why: one issue becomes one pull request that a person can review in one sitting.
+**CMP-59.** A plan has one issue for each repository it changes. A repository's work becomes several issues only when one issue would cover more than 15 rules. It is then split by intent, with as few issues as that allows. A plan with more than one issue is an epic, with one sub-issue for each of them. Why: each issue is one build run, and each run pays again to read the repository's instructions and find its way around the code. A pull request with up to 15 rules can still be reviewed in one sitting.
 
 **CMP-60.** Sub-issues are listed in build order. Work that other sub-issues depend on comes first. Why: [[Build]] builds them one at a time, each on top of the last.
 
 **CMP-61.** A short name says what changes, like `commit-page-diffs`. It uses lowercase letters, digits and dashes only, and has at most 40 characters. Branches are named from it (see [[Build]]).
 
 **CMP-62.** A title is a short sentence in the imperative, under 70 characters, like "Show a diff for each file on the Commit page".
+
+**CMP-107.** Each issue in the plan has a Where: the files and line ranges in its repository that the work starts from, like `src/main.ts:142-190`, at most 15. Paths are relative to the repository. Claude fills it from the code it read while planning. A new file is named with "(new)". In a recompile, a continued issue gets the new plan's Where. Why: the compile already found this code, and a build that is told where to start doesn't search again.
+
+**CMP-108.** The plugin checks each Where against the code snapshot. A path that doesn't exist and isn't marked "(new)" is dropped, and the report's problems name it. A bad Where never fails the compile. The issue body ends with a "Where" section listing what's left, before the revisions (CMP-67).
 
 **CMP-70.** Before creating any issue, the plugin checks the plan:
 - every issue names a repository in the project folder

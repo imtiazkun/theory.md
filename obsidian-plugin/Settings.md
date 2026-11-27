@@ -40,11 +40,17 @@ CFG-1 to CFG-3 are retired. Older versions took a full name and email here.
 
 ## Agents and models
 
-**CFG-41.** The settings hold one row for each task: Compile, Build, Expand and Writing. Writing covers commit messages, pull request bodies and suggestions. Each row has an agent, a model and an effort. Why: planning, coding and short writing need different amounts of thinking, and cost differs with each.
+**CFG-41.** The settings hold one row for each task: Compile, Check, Build, Expand and Writing. Check is the question pass before a compile (CMP-99). Writing covers commit messages, pull request bodies and suggestions. Each row has an agent, a model and an effort. Why: planning, coding and short writing need different amounts of thinking, and cost differs with each.
 
 **CFG-42.** Compile's row holds the agent, model and effort that compiles used before rows existed. Every other row defaults to "Same as Compile", which follows Compile's row as it changes. Why: an upgrade must never change how an existing vault works (AGT-3).
 
-**CFG-43.** Only Compile and Build may use an ACP agent (see [[Agents]]). Expand and Writing always use Claude Code, with their own model and effort. Why: they are one-shot text tasks with no tools.
+**CFG-43.** Only Compile, Check and Build may use an ACP agent (see [[Agents]]). Expand and Writing always use Claude Code, with their own model and effort. Why: they are one-shot text tasks with no tools.
+
+**CFG-46.** The Check row defaults to "Same as Compile".
+
+**CFG-47.** "Ask questions first" is a toggle in the Agents and models section, on by default (CMP-105).
+
+**CFG-48.** Model prices is a list in the Agents and models section: a model name with its price per million tokens for input, output, cache writes and cache reads. It starts empty. A model listed here uses these prices instead of the built-in ones (REP-57). A price changed here applies to every report shown afterwards, including old ones. Why: prices change between plugin releases, and a team may pay different prices.
 
 **CFG-17.** Each row's Model is a dropdown: "Claude Code default", "Fable", "Opus", "Sonnet" and "Haiku". The default is "Claude Code default". The task passes the choice to Claude Code as `--model fable`, `opus`, `sonnet` or `haiku`. "Claude Code default" passes nothing, and Claude Code decides. Why aliases: an alias always means the latest model of that kind, so the setting never goes stale.
 

@@ -179,3 +179,9 @@ Every commit pushes as CMT-30 says. Why: each moment adds something a teammate n
 **REP-53.** A compile's Activity log (REP-9) is shared as plain text, one line per tool call, as the report shows it. It is written once, when the compile ends, and never changed after. Paths inside the project folder are written relative to it, like `server/internal/waste.go`. Paths inside the snapshots are written relative to them, like `model/server/Waste entries.md`. Any other path under the engineer's home folder starts with `~`. Why: a teammate reading a problem must see how Claude reached it, and a path must not give away one engineer's machine.
 
 **REP-54.** A report opened from `.compiles/` shows Activity from its log file. When the file is missing or can't be read, Activity says "No activity log was shared for this compile."
+
+**REP-55.** A report whose question pass stopped the compile (CMP-101) shows its questions as any report does (REP-6, REP-16), with "Compile anyway" (CMP-102) beside the Compile button. Its status line says "Questions before compiling". The report shows "Questions about the model" first, and has no Issues section.
+
+**REP-56.** Each report keeps a compile's tokens in four parts: input, output, cache writes and cache reads. A build of that compile adds its own four parts, kept apart from the compile's. Agents that report no tokens show "Not reported".
+
+**REP-57.** From those parts, the report shows an estimated cost in US dollars, worked out from the price of the model that ran. The plugin carries a price list for the Claude models it knows, and [[Settings]] can change any price (CFG-48). A model on neither list shows "Price unknown". The report shows the compile's cost and the build's cost apart, and their total. Hovering a cost shows its four parts. Why: a cache read costs about a tenth of input, and output about five times input. A single token count can't show which part a change saved.
