@@ -80,9 +80,9 @@ CMT-8 is retired. It was the "Include all changed files" toggle, which the check
 
 **CMT-30.** Every commit pushes the vault's `main` to `origin` straight after it. Why: a revision that lives on one machine is lost with that machine, and nobody else can pull it.
 
-**CMT-31.** Comments that commit themselves (CMNT-13) push the same way.
+**CMT-31.** Comments (CMNT-13) and shared reports (REP-46 in [[Compile report]]), which commit themselves, push the same way.
 
-**CMT-32.** A push never forces and never pushes tags. The last compile marker stays on this machine. Why: a forced push can delete someone else's revisions.
+**CMT-32.** A push never forces and never pushes tags. Why: a forced push can delete someone else's revisions.
 
 **CMT-33.** A push must never wait for a password or a passphrase. When git asks for one, the push fails. Why: Obsidian has no terminal to type it into, and a waiting push would hang the commit.
 

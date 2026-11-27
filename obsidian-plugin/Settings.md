@@ -99,6 +99,8 @@ The card must show every rule before the engineer clicks Always allow. Why: the 
 
 **CFG-33.** When the vault isn't set up, Remote can't be edited, and says "Set up the vault first."
 
+**CFG-44.** "Share compile reports" is a toggle in the Pull section, on by default. When it's off, every report stays in the data file, and the marker is the local tag `theory/compiled`. Turning it off asks first: "Teammates won't see your compiles, and may compile the same revisions again. Turn off?" The default doesn't depend on whether the vault's repo is public. Why: in an open-source project the model, issues and pull requests are public already, and sharing reports shows contributors why each issue exists. The toggle is for a public vault that describes private code, where reports would show that code's gaps.
+
 ## Show compile button
 
 **CFG-13.** Shows or hides the floating bar. On by default.
@@ -120,5 +122,7 @@ The card must show every rule before the engineer clicks Always allow. Why: the 
 **CFG-14.** When the project folder is empty and the saved data has `codeRepoPath` from an older version, that path becomes the project folder.
 
 **CFG-15.** Problems that older versions saved as plain text become problems without anchors.
+
+**CFG-45.** On the first load with shared reports, the plugin reads the local tag `theory/compiled`. When `.compiles/` has no report with `markerMoved: true` yet, it writes one marker-only shared report, with `from` and `to` set to the tag, status "Imported", and the summary "Marker carried over from {author}'s machine", and commits it as "Share the compile marker". Reports already in the data file stay there, marked "Only on this machine". The tag is left in place and is no longer read while sharing is on. When two engineers upgrade with different tags, the later `to` wins (REP-49). Whoever pushes second gets the notice from REP-48. Why: without this, the first compile after upgrading would start from an empty model and plan everything again.
 
 Why: upgrading theory.md must never lose an engineer's settings or reports.

@@ -2,7 +2,7 @@ Compile turns pending revisions into GitHub issues: one issue, or an epic with s
 
 ## Starting a compile
 
-**CMP-1.** A compile starts from the Compile button in the floating bar, the hammer in the ribbon, the command "Compile", or Recompile in a compile report (CMP-72). There are no other triggers.
+**CMP-1.** A compile starts from the Compile button in the floating bar, the command "Compile", or Recompile in a compile report (CMP-72). There are no other triggers.
 
 **CMP-2.** The compile report opens in a tab as soon as a compile starts.
 
@@ -10,7 +10,7 @@ Compile turns pending revisions into GitHub issues: one issue, or an epic with s
 
 **CMP-3.** Only one compile or build may run at a time in the app. A second attempt shows "A compile or build is already running." and opens the compile report.
 
-The lock lives inside the app. It doesn't stop another engineer compiling the same vault on their own machine.
+The lock lives inside the app. It doesn't stop another engineer compiling the same vault on their own machine. The shared report shows it afterwards (CMP-91).
 
 ## Before it starts
 
@@ -38,6 +38,20 @@ These checks run in this order. When one fails, the compile doesn't start and th
 
 **CMP-57.** The GitHub Project in [[Settings]] (CFG-40) must be set, and `gh` must reach it. Otherwise: "Compile failed: Choose the GitHub Project in theory.md settings first." or "Compile failed: Couldn't reach the GitHub Project {project}: {reason}"
 
+## Code snapshot
+
+**CMP-84.** After the pull (CMP-48) and the checks, Compile copies each repository's default branch, as `origin` has it, into the code snapshot. The code snapshot is a read-only folder outside the project folder, with one folder per repository under the same name. The default branch is the one GitHub names for that repository. The copy comes from `origin/{default branch}` with `git archive`. Why: a checkout may sit on an old compile branch or hold unfinished work, but a compile must plan against the code the team has merged.
+
+**CMP-85.** Making the code snapshot never changes a repository: no checkout, no switch, no stash, no new ref, no change to its config. CMP-69 and PULL-18 still hold.
+
+**CMP-86.** Code that is committed but not pushed, and uncommitted changes, are not in the code snapshot. Why: Claude plans against what the team has, and a build starts from the default branch anyway (BLD-7).
+
+**CMP-87.** When the fetch failed (PULL-17), the code snapshot comes from the last fetched `origin/{default branch}`. When a repository has never been fetched, it comes from its local default branch. The offline notice adds: "Code is read as of the last fetch."
+
+**CMP-88.** When the default branch can't be found, or `git archive` fails, the compile doesn't start and the marker doesn't move: "Compile failed: Couldn't read {branch} of {repo}: {reason}"
+
+**CMP-89.** Compile always deletes the code snapshot when it ends, whatever the outcome.
+
 ## What Claude receives
 
 **CMP-10.** Claude receives:
@@ -46,6 +60,7 @@ These checks run in this order. When one fails, the compile doesn't start and th
 - the last compiled revision, or the statement that this is the first compile
 - every pending revision, oldest first: hash, author, date and subject
 - the diff from the marker to the latest commit, with a summary of changed files (a recompile starts it at the earlier compile's start and also gets its open issues, CMP-76)
+- the path of the code snapshot, and for each repository the branch and commit it was taken from, like "server: main at 098e623"
 
 On the first compile the diff starts from an empty model.
 
@@ -60,7 +75,7 @@ Claude must follow these rules:
 - The model is the source of truth. When the code disagrees, the code changes.
 - A note with `realized: false` is written ahead of the code. Claude must not plan it and must not count it as a mismatch.
 - When the model is unclear, incomplete or contradicts itself, Claude asks a question naming the notes. Claude never guesses. Claude carries on with the parts that are clear.
-- Claude reads the code in the project folder to plan the work. Claude never changes a file anywhere.
+- Claude reads the code only in the code snapshot (CMP-84). It is each repository's default branch as `origin` has it. Claude never changes a file anywhere.
 - Notes at the model root describe the whole system. Notes in a folder named after a repository describe that repository only.
 - Before planning work in a repository, Claude reads its `AGENTS.md` (and `CLAUDE.md`, if there is one) and `instructions.md` in that repository's model folder, so the issues fit how that repository is built and tested.
 - Claude plans one issue or an epic, as CMP-59 to CMP-62 say.
@@ -74,7 +89,7 @@ Claude must follow these rules:
 
 ## How Claude runs
 
-**CMP-13.** The agent chosen in the Compile row of [[Settings]] (CFG-41) runs in the project folder, with no chat: Claude Code by default, or an ACP agent (see [[Agents]]). It uses that row's model and effort. It gets only tools that read: reading files, searching and listing. Every tool that writes or runs a command is denied without a card. Why: a compile only plans, and only [[Build]] changes code.
+**CMP-13.** The agent chosen in the Compile row of [[Settings]] (CFG-41) runs in the code snapshot, with no chat: Claude Code by default, or an ACP agent (see [[Agents]]). It uses that row's model and effort. It gets only tools that read: reading files, searching and listing. Every tool that writes or runs a command is denied without a card. Why: a compile only plans, and only [[Build]] changes code.
 
 **CMP-14.** Claude's tool calls stream into the report's activity log while it runs.
 
@@ -227,11 +242,15 @@ Why: updating first keeps every issue that can be kept. Closing comes last, so n
 
 ## Last compile marker
 
-**CMP-22.** The marker moves to the compiled revision once Claude has run, whether the compile succeeded or failed. Discarding issues (CMP-68) is the one exception. Why: failed revisions must not be retried by themselves. Re-applying a failed revision is a human decision.
+**CMP-22.** The marker moves to the compiled revision once Claude has run, whether the compile succeeded or failed. It moves when the compile's shared report is committed with `markerMoved: true` (REP-46 in [[Compile report]]). Discarding issues (CMP-68) is the one exception: that report is committed again with `markerMoved: false`. Why: failed revisions must not be retried by themselves. Re-applying a failed revision is a human decision.
 
 **CMP-23.** The marker never moves on cancel, or when the compile can't start.
 
 **CMP-43.** Builds and pull requests never move the marker. A closed pull request leaves the marker where it is. Why: re-applying a revision is a human decision, the same as after a failure.
+
+**CMP-90.** A compile starts from the marker as the shared reports set it after the pull before it (CMP-48), never from a tag. Why: a teammate's compile has to count before mine starts.
+
+**CMP-91.** When the shared report of a finished compile can't be pushed because the remote moved, and the remote's newest report moved the marker past this compile's `from`, the report says: "Someone else compiled these revisions while you did. Check both reports before you build." The compile keeps its issues. Why: the plugin can't know which plan is right. The engineers must decide.
 
 ## Compile branches
 

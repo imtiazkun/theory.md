@@ -2,7 +2,7 @@ Setup vault turns an Obsidian vault into a model. Why: the model needs history a
 
 ## When it runs
 
-**SET-1.** Setup runs only from the command "Setup vault", or the Setup vault button in [[Settings]] or the commit history. It never runs on its own.
+**SET-1.** Setup runs from the command "Setup vault", the Setup vault button in [[Settings]] or the commit history, or once on first load (SET-20). It never runs on its own otherwise.
 
 ## Before it runs
 
@@ -75,7 +75,7 @@ A starter file counts as present under the same names Setup accepts, ignoring ca
 - `.trash/`
 - `.obsidian/`
 
-Why: these files are personal or machine state, not theory. `.obsidian/` holds Obsidian's settings, the plugin's build and the plugin's data with the compile reports, and none of it is model.
+Why: these files are personal or machine state, not theory. `.obsidian/` holds Obsidian's settings, the plugin's build and the plugin's data with the reports that aren't shared (REP-10), and none of it is model.
 
 ## Initial commit
 
@@ -126,3 +126,36 @@ A folder whose name starts with `_`, like `_drafts/`, is never sent to the agent
 
 When you've read this, delete it. Its name starts with `_`, so it is never sent to the agent.
 ```
+
+## First load
+
+**SET-20.** The first time theory.md loads in a vault after `install.sh` installed it, it runs these steps once, in this order:
+1. Set the core plugins (SET-21).
+2. Run Setup vault. A vault that already has git is left as it is, as SET-2 says. The notice then says which starter files are missing.
+
+The request is dropped from plugin data before step 1, so a failed step never runs again by itself. Why: an engineer must never see a first load twice.
+
+**SET-21.** On first load, theory.md turns on exactly these core plugins and turns off every other core plugin:
+
+| Core plugin | Obsidian id |
+|---|---|
+| Command palette | `command-palette` |
+| File recovery | `file-recovery` |
+| Files | `file-explorer` |
+| Graph view | `graph` |
+| Note composer | `note-composer` |
+| Page preview | `page-preview` |
+| Quick switcher | `switcher` |
+| Search | `global-search` |
+| Templates | `templates` |
+| Word count | `word-count` |
+
+Why: a first-time user must not be overwhelmed. Backlinks, Outgoing links and Outline are off for that reason, even though they help in long notes, and the engineer can turn them back on (SET-23). The rest, like daily notes and canvas, are Obsidian features theory.md doesn't use.
+
+**SET-22.** The change applies at once, with no reload. Afterwards the notice says "theory.md turned off {n} core plugins it doesn't use. Turn any back on in Settings → Core plugins."
+
+**SET-23.** Core plugins are set on first load only. theory.md never checks or changes them again. A core plugin the engineer turns back on stays on. A core plugin Obsidian adds in a later version keeps Obsidian's default. Why: Obsidian's settings belong to the engineer after the first load.
+
+**SET-24.** When a core plugin can't be changed, theory.md skips it and changes the rest. The notice adds: "Couldn't change: {plugins}." A failure here never stops step 2 of SET-20. Why: Setup vault matters more than a tidy sidebar.
+
+**SET-25.** Installing by hand or through BRAT has no first load request, so it changes no core plugins. The command "Use theory.md's core plugins" applies SET-21 at any time, and asks first: "Turn off every core plugin except {list}?"

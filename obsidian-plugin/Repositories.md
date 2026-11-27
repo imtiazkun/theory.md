@@ -20,9 +20,11 @@ The model mirrors the project folder: one folder of notes per repository. Why: e
 
 **REPO-7.** The page lists every git repository directly inside the project folder, one card each, sorted by name. Clicking a card's name opens that repository's model `index.md`.
 
-**REPO-8.** With no repositories, the page says "No repositories yet. Create one to start." and shows a New repository button.
+**REPO-25.** The page has no New repository button. New repository opens only from the command "New repository" (REPO-14). Why: the page is for watching repositories, and creating one is rare.
 
-**REPO-9.** When no project folder is set, the page says "Choose the project folder in theory.md settings first." with a button that opens the settings. When the project folder is itself a git repository, the page says "The project folder is a single repository. Choose a folder that holds repositories side by side to add more." and New repository is disabled.
+**REPO-8.** With no repositories, the page says "No repositories yet. Run New repository from the command palette to create one."
+
+**REPO-9.** When no project folder is set, the page says "Choose the project folder in theory.md settings first." with a button that opens the settings. When the project folder is itself a git repository, the page says "The project folder is a single repository. Choose a folder that holds repositories side by side to add more." The command New repository then shows the same text as a notice and opens no form.
 
 ## Repository KPIs
 
@@ -42,7 +44,7 @@ The model mirrors the project folder: one folder of notes per repository. Why: e
 
 ## New repository
 
-**REPO-14.** New repository opens a form:
+**REPO-14.** The command "New repository" opens a form:
 - **Name** (required): lowercase letters, digits and dashes. It must not exist in the project folder or the vault. Otherwise: "Use lowercase letters, digits and dashes." or "{name} already exists."
 - **Description** (required): one sentence.
 - **Purpose**: what the repository does and why. Several lines.

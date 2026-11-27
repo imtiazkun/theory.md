@@ -30,7 +30,7 @@ A revision is one git commit in the vault repository. Every revision has a human
 
 ## Last compile marker
 
-The last compile marker is the git tag `theory/compiled` in the vault repository. It points at the last compiled revision. It is a tag so that nothing is written into the notes.
+The last compile marker is the revision the newest shared report moved it to (REP-49 in [[Compile report]]). It is read from `.compiles/`, so it reaches every engineer with the next pull. Why: every engineer must compile from the same point, or the same revisions are planned twice. When Share compile reports is off (CFG-44), the marker is the local git tag `theory/compiled`.
 
 ## Compile branch
 
@@ -58,7 +58,7 @@ The snapshot is a read-only copy of the vault at its latest commit, in a tempora
 
 ## Compile report
 
-A compile report is the record of one compile: status, summary, changes, questions and problems. It lives in the plugin's data, never in the vault. See [[Compile report]].
+A compile report is the record of one compile: status, summary, changes, questions and problems. Its shared part lives in `.compiles/` (see Shared report). The rest lives in the plugin's data. See [[Compile report]].
 
 ## Anchor
 
@@ -82,13 +82,17 @@ A dot folder is a folder whose name starts with `.`, like `.obsidian/` or `.comm
 - Their files are never sent to any agent (INV-13).
 - Obsidian never shows them in the file explorer.
 - Their changes never count as changes to the model: not in the commit button, the Commit page, the compile button or the note header.
-- theory.md commits the dot folders it owns by itself, like `.comments/` (CMNT-13). Others, like `.obsidian/`, git ignores.
+- theory.md commits the dot folders it owns by itself, like `.comments/` (CMNT-13) and `.compiles/` (REP-46). Others, like `.obsidian/`, git ignores.
 
 Why: the model must hold theory only, while theory.md still needs somewhere in the vault to keep what the team shares.
 
 ## Comment
 
 A comment is text an engineer writes on part of a note, which the AI ignores. Comments live in `.comments/` dot folders. See [[Comments]].
+
+## Shared report
+
+A shared report is the part of a compile report the team needs: what was compiled, what Claude said, the issues and what was built from them. It lives in a JSON file in the `.compiles/` dot folder at the vault root. See [[Compile report]].
 
 ## Templates
 

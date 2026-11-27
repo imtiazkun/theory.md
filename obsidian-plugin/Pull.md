@@ -74,9 +74,9 @@ The first two lines are information and can't be clicked. Why: the engineer must
 **PULL-16.** The compile doesn't start, and the marker doesn't move, when the pull before it ends in one of these:
 - A sync is needed: "Compile failed: The vault and its remote both have new commits. Pull with rebase in git, then compile again."
 - Revisions are waiting: "Compile failed: New revisions on the remote change notes you haven't committed: {files}. Commit or discard them, then compile again."
-- A repository that isn't on a compile branch is behind and can't fast-forward: "Compile failed: Pull these repositories first: {repos}." A build checks its default branches as BLD-7 in [[Build]] says.
-
 Why: compiling a model the team has moved on from makes code nobody asked for.
+
+A code repository that is behind, on any branch, never stops a compile. Why: the compile reads `origin`'s default branch (CMP-84 in [[Compile]]), not the checkout. A build checks its default branches as BLD-7 in [[Build]] says.
 
 **PULL-17.** When a fetch fails before a compile, the compile carries on with what is local. The notice says: "Couldn't reach the remote, so this compile uses the local vault and code." Why: an engineer must be able to compile offline.
 

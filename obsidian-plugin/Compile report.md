@@ -102,6 +102,8 @@ Why off: each repository refers to the epic differently (REP-27), so one body ca
 
 **REP-42.** A recompile's report says "Recompiles the compile of {date}" with a link to the earlier report. Its issue list marks each issue as new or continued, and lists the closed ones after it.
 
+**REP-43.** The report lists the code each repository was read at: its name, the branch and the short commit, linked to that commit on GitHub. When a commit came from the last fetch or a local branch (CMP-87 in [[Compile]]), the line says so. Why: when a problem says the code lacks something, the engineer must see which commit Claude looked at.
+
 **REP-33.** Text on the Create PR page goes only to GitHub. It is never written into the vault. Closing the page discards unsent text.
 
 ## Pull request states
@@ -126,6 +128,54 @@ Why focus: the engineer merges a pull request in the browser, then comes back to
 
 ## Where reports live
 
-**REP-10.** Reports live in the plugin's data file, `.obsidian/plugins/theory-md/data.json`, which git ignores. They are never written into the vault.
+**REP-10.** Each compile that Claude ran has a shared report in `.compiles/` at the vault root, one file per compile, and its Activity log beside it (REP-53). Everything else stays in the plugin's data file, `.obsidian/plugins/theory-md/data.json`, which git ignores:
+- permission answers (REP-15)
+- pull request states (REP-34 to REP-39)
+- the report of a compile that was cancelled, couldn't start, or is still running (CMP-18, CMP-19, CMP-20)
 
-**REP-11.** The last 20 reports are kept. Older ones are dropped.
+Why: permission answers show one engineer's Allowed commands, and only builds ask for them. Pull request states are read from GitHub by each engineer. Writing them to git would give every engineer a commit to make and a conflict to fix.
+
+**REP-11.** The data file keeps the last 20 reports that are not shared. Shared reports are never deleted by the plugin. Their history stays in git.
+
+## Shared reports
+
+**REP-44.** A shared report's file is named after when the compile started and a short id: `.compiles/2026-11-28T09-14-03Z-k3f9a2.json`. Its Activity log has the same name with `.activity.log` instead of `.json`. Why: the files sort in the order compiles started, and two compiles in the same second never collide.
+
+**REP-45.** The file holds:
+- `version`
+- who compiled: the name and email git uses (CFG-34)
+- when the compile started and ended, and the agent, model and effort it ran with
+- the revision range, `from` and `to`, as full hashes
+- `markerMoved`: whether this compile moved the marker
+- status, summary, problems with their anchors, and questions with the notes they refer to
+- the revisions compiled: hash, author, date and subject
+- the issues: repository, number, kind, title, rule IDs, short name and URL, and for a recompile which earlier issue each one continues (CMP-77)
+- for a recompile, the earlier report's file, and for a recompiled compile, the newer report's file (REP-41, REP-42)
+- for each build: who built it, when, each issue's state (BLD-3), its branch, and the pull requests it opened, as URLs
+
+Times are UTC in ISO 8601. The file is written with two-space indents and a newline at the end, as CMNT-11 says for comments.
+
+**REP-46.** A shared report is written and committed at these moments, and only then. Each commit holds only that report's file and is signed by the engineer who caused it:
+- a compile ends after Claude ran: "Compile {from short}..{to short}". This commit also holds the Activity log (REP-53).
+- issues are created, retried or discarded (CMP-63, CMP-68): "Update compile {short id}"
+- a recompile ends (CMP-80): both reports, in one commit, as "Recompile {short id}"
+- a build ends (BLD-3, BLD-22, BLD-23): "Build compile {short id}"
+- Create PR opens pull requests (REP-29): "Open pull requests for compile {short id}"
+
+Every commit pushes as CMT-30 says. Why: each moment adds something a teammate needs. Nothing else is worth a commit.
+
+**REP-47.** A build or a pull request that is still running writes only to the data file. The shared report changes when it ends. Why: a half-finished build must not be pushed as if it were done.
+
+**REP-48.** When the commit or the push fails, the report stays as it is in the data file, and the notice says "Compile report saved but not shared: {reason}". The next commit of that report carries the change with it, as CMNT-14 does for comments.
+
+**REP-49.** The marker is the `to` revision of the shared report that has `markerMoved: true` and whose `to` comes last in the vault's history. Two reports can't both come last, because each starts from the marker before it (CMP-90).
+
+**REP-50.** Any engineer may build from, recompile or open pull requests for any shared report. Before writing to a shared report, the plugin pulls the vault (PULL-7). When that report changed on the remote and the vault can't fast-forward, nothing is written: "Someone else changed this compile. Pull with rebase in git, then try again." Why: the plugin never merges (PULL-18), and the person who built last must not lose the build before it.
+
+**REP-51.** The report dropdown (REP-3) and the compile history list the shared reports and the reports in the data file together, newest first. A shared report shows who compiled it. A report only in the data file is marked "Only on this machine".
+
+**REP-52.** A file in `.compiles/` that the plugin can't read is never overwritten. The report dropdown lists it as "Can't read {file}". It never counts for the marker. Why: a broken file may still hold someone's compile, and a compile must not start from a marker nobody can check.
+
+**REP-53.** A compile's Activity log (REP-9) is shared as plain text, one line per tool call, as the report shows it. It is written once, when the compile ends, and never changed after. Paths inside the project folder are written relative to it, like `server/internal/waste.go`. Paths inside the snapshots are written relative to them, like `model/server/Waste entries.md`. Any other path under the engineer's home folder starts with `~`. Why: a teammate reading a problem must see how Claude reached it, and a path must not give away one engineer's machine.
+
+**REP-54.** A report opened from `.compiles/` shows Activity from its log file. When the file is missing or can't be read, Activity says "No activity log was shared for this compile."

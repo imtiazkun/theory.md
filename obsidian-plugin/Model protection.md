@@ -32,11 +32,15 @@ Files in dot folders are left out of this check. Why: an engineer may comment wh
 
 ## Reports stay outside
 
-**INV-8.** Compile reports must never be written into the vault. They live in the plugin's data file, which git ignores. Why: anything in the vault becomes part of the model.
+**INV-8.** Compile reports must never be written into the model. Their shared part lives in the `.compiles/` dot folder (REP-10 in [[Compile report]]), and the rest in the plugin's data file, which git ignores. Why: anything in the model can become code, and dot folders are never sent to an agent (INV-13).
 
 ## Dot folders stay out
 
 **INV-13.** Files in dot folders must never be sent to any agent. They are left out of the snapshot, the compile diff, Expand, commit messages and pull request bodies. Why: comments and theory.md's own files are not theory, and anything an agent reads can become code.
+
+## Code snapshot
+
+**INV-14.** INV-4, INV-5 and INV-12 apply to the code snapshot (CMP-84 in [[Compile]]) as they do to the snapshot. Claude is denied every write to it. Compile hashes it before Claude runs and again after. When the hash changed, the compile fails: "Claude tried to change the code snapshot. Those changes were thrown away."
 
 ## Signed revisions
 
