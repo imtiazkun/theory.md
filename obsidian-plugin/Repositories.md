@@ -45,7 +45,7 @@ The model mirrors the project folder: one folder of notes per repository. Why: e
 ## New repository
 
 **REPO-14.** The command "New repository" opens a form:
-- **Name** (required): lowercase letters, digits and dashes. It must not exist in the project folder or the vault. Otherwise: "Use lowercase letters, digits and dashes." or "{name} already exists."
+- **Name** (required): lowercase letters, digits and dashes. It must not exist in the project folder or the vault, and must not be `model`. Otherwise: "Use lowercase letters, digits and dashes.", "{name} already exists." or "model is kept for the model's paths in the Activity log (REP-53)."
 - **Description** (required): one sentence.
 - **Purpose**: what the repository does and why. Several lines.
 - **Stack**: languages and frameworks, like "TypeScript, React".

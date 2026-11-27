@@ -166,9 +166,9 @@ Every commit pushes as CMT-30 says. Why: each moment adds something a teammate n
 
 **REP-47.** A build or a pull request that is still running writes only to the data file. The shared report changes when it ends. Why: a half-finished build must not be pushed as if it were done.
 
-**REP-48.** When the commit or the push fails, the report stays as it is in the data file, and the notice says "Compile report saved but not shared: {reason}". The next commit of that report carries the change with it, as CMNT-14 does for comments.
+**REP-48.** When the commit or the push fails, the report's file stays written in `.compiles/`, and the notice says "Compile report saved but not shared: {reason}". The marker has still moved on this machine (CMP-22), so the next compile here doesn't plan these revisions again. Teammates see the move once a later commit of the report is pushed: the next commit carries the change with it, as CMNT-14 does for comments. Why: a failed commit or push must never make the same work be planned twice.
 
-**REP-49.** The marker is the `to` revision of the shared report that has `markerMoved: true` and whose `to` comes last in the vault's history. Two reports can't both come last, because each starts from the marker before it (CMP-90).
+**REP-49.** The marker is the `to` revision of the shared report in `.compiles/`, committed or not, that has `markerMoved: true` and whose `to` comes last in the vault's history. Two reports can't both come last, because each starts from the marker before it (CMP-90).
 
 **REP-50.** Any engineer may build from, recompile or open pull requests for any shared report. Before writing to a shared report, the plugin pulls the vault (PULL-7). When that report changed on the remote and the vault can't fast-forward, nothing is written: "Someone else changed this compile. Pull with rebase in git, then try again." Why: the plugin never merges (PULL-18), and the person who built last must not lose the build before it.
 
@@ -176,7 +176,7 @@ Every commit pushes as CMT-30 says. Why: each moment adds something a teammate n
 
 **REP-52.** A file in `.compiles/` that the plugin can't read is never overwritten. The report dropdown lists it as "Can't read {file}". It never counts for the marker. Why: a broken file may still hold someone's compile, and a compile must not start from a marker nobody can check.
 
-**REP-53.** A compile's Activity log (REP-9) is shared as plain text, one line per tool call, as the report shows it. It is written once, when the compile ends, and never changed after. Paths inside the project folder are written relative to it, like `server/internal/waste.go`. Paths inside the snapshots are written relative to them, like `model/server/Waste entries.md`. Any other path under the engineer's home folder starts with `~`. Why: a teammate reading a problem must see how Claude reached it, and a path must not give away one engineer's machine.
+**REP-53.** A compile's Activity log (REP-9) is shared as plain text, one line per tool call, as the report shows it. It is written once, when the compile ends, and never changed after. Paths inside the project folder are written relative to it, like `server/internal/waste.go`. Paths inside the code snapshot are written the same way, because it holds the same folders as the project folder. Paths inside the model snapshot start with `model/`, then the path in the vault, like `model/server/Waste entries.md`. Any other path under the engineer's home folder starts with `~`. Why: a teammate reading a problem must see how Claude reached it, and a path must not give away one engineer's machine.
 
 **REP-54.** A report opened from `.compiles/` shows Activity from its log file. When the file is missing or can't be read, Activity says "No activity log was shared for this compile."
 

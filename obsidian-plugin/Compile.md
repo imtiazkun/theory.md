@@ -40,7 +40,7 @@ These checks run in this order. When one fails, the compile doesn't start and th
 
 ## Code snapshot
 
-**CMP-84.** After the pull (CMP-48) and the checks, Compile copies each repository's default branch, as `origin` has it, into the code snapshot. The code snapshot is a read-only folder outside the project folder, with one folder per repository under the same name. The default branch is the one GitHub names for that repository. The copy comes from `origin/{default branch}` with `git archive`. Why: a checkout may sit on an old compile branch or hold unfinished work, but a compile must plan against the code the team has merged.
+**CMP-84.** After the pull (CMP-48) and the checks, Compile copies each repository's default branch, as `origin` has it, into the code snapshot. The code snapshot is a read-only folder outside the project folder, with one folder per repository under the same name. The default branch is the one GitHub names for that repository. When GitHub can't be reached (CMP-87), it is the branch `origin/HEAD` points at, as git recorded it at the last clone or fetch. The plugin never sets `origin/HEAD` itself (CMP-85). The copy comes from `origin/{default branch}` with `git archive`. Why: a checkout may sit on an old compile branch or hold unfinished work, but a compile must plan against the code the team has merged.
 
 **CMP-85.** Making the code snapshot never changes a repository: no checkout, no switch, no stash, no new ref, no change to its config. CMP-69 and PULL-18 still hold.
 
@@ -48,7 +48,7 @@ These checks run in this order. When one fails, the compile doesn't start and th
 
 **CMP-87.** When the fetch failed (PULL-17), the code snapshot comes from the last fetched `origin/{default branch}`. When a repository has never been fetched, it comes from its local default branch. The offline notice adds: "Code is read as of the last fetch."
 
-**CMP-88.** When the default branch can't be found, or `git archive` fails, the compile doesn't start and the marker doesn't move: "Compile failed: Couldn't read {branch} of {repo}: {reason}"
+**CMP-88.** When neither GitHub nor `origin/HEAD` names a default branch, or `git archive` fails, the compile doesn't start and the marker doesn't move: "Compile failed: Couldn't read {branch} of {repo}: {reason}"
 
 **CMP-89.** Compile always deletes the code snapshot when it ends, whatever the outcome.
 
@@ -304,7 +304,7 @@ Why: updating first keeps every issue that can be kept. Closing comes last, so n
 
 ## Last compile marker
 
-**CMP-22.** The marker moves to the compiled revision once Claude has run, whether the compile succeeded or failed. It moves when the compile's shared report is committed with `markerMoved: true` (REP-46 in [[Compile report]]). Discarding issues (CMP-68) is the one exception: that report is committed again with `markerMoved: false`. Why: failed revisions must not be retried by themselves. Re-applying a failed revision is a human decision.
+**CMP-22.** The marker moves to the compiled revision once Claude has run, whether the compile succeeded or failed. It moves when the compile's shared report is written to `.compiles/` with `markerMoved: true`. Committing and pushing the report only share the move with the team (REP-46, REP-48 in [[Compile report]]). Discarding issues (CMP-68) is the one exception: that report is written again with `markerMoved: false`. Why: failed revisions must not be retried by themselves. Re-applying a failed revision is a human decision.
 
 **CMP-23.** The marker never moves on cancel, or when the compile can't start.
 
