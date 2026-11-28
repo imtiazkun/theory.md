@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "yrn3lz",
+  "compiledBy": {
+    "name": "imtiazkun",
+    "email": "alshahriar.me@gmail.com"
+  },
+  "startedAt": "2026-11-28T05:51:46.765Z",
+  "finishedAt": "2026-11-28T05:51:46.765Z",
+  "agent": "none",
+  "model": null,
+  "effort": null,
+  "from": "65181dae1d1bf5a853f723cb9a45f2b277452c4e",
+  "to": "65181dae1d1bf5a853f723cb9a45f2b277452c4e",
+  "markerMoved": true,
+  "status": "imported",
+  "summary": "Marker carried over from imtiazkun's machine",
+  "problems": [],
+  "questions": [],
+  "revisions": [],
+  "code": [],
+  "issues": [],
+  "recompileOf": null,
+  "recompiledBy": null,
+  "builds": [],
+  "pullRequests": []
+}
