@@ -20,6 +20,8 @@ Everything theory.md adds to Obsidian's window that other notes don't cover.
 
 **UI-13.** While the bar shows, Obsidian's status bar moves to the bottom left of the editor. When the bar hides or the plugin turns off, the status bar goes back. Why: the bar and the status bar must never cover each other.
 
+**UI-45.** Every page theory.md opens in a tab (the compile report, the Create PR page, the Commit page and the Repositories page) leaves room below its content for the bar, so scrolling to the end shows its last button clear of the bar. Why: the bar floats over the editor, and must never hide a page's Create, Commit or other button.
+
 **UI-3.** The compile button's state, checked in this order:
 1. **Hidden**: the vault isn't set up, or the bar is turned off.
 2. **Checking the model…**: the question pass runs (CMP-99). Tooltip: "Claude is reading the model for questions before it reads the code."
