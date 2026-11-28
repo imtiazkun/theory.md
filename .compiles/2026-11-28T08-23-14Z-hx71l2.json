@@ -23,6 +23,34 @@
     {
       "problem": "You cancelled the build of obsidian-plugin#57.",
       "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#57: the issue is closed.",
+      "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#58: the issue is closed.",
+      "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#59: the issue is closed.",
+      "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#60: the issue is closed.",
+      "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#61: the issue is closed.",
+      "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#62: the issue is closed.",
+      "anchors": []
+    },
+    {
+      "problem": "Skipped obsidian-plugin#63: the issue is closed.",
+      "anchors": []
     }
   ],
   "questions": [
@@ -316,6 +344,66 @@
           "repo": "obsidian-plugin",
           "number": 63,
           "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        }
+      ]
+    },
+    {
+      "builtBy": {
+        "name": "imtiazkun",
+        "email": "alshahriar.me@gmail.com"
+      },
+      "startedAt": "2026-11-28T09:19:19.736Z",
+      "finishedAt": "2026-11-28T09:19:19.791Z",
+      "status": "finished",
+      "issues": [
+        {
+          "repo": "obsidian-plugin",
+          "number": 57,
+          "state": "skipped",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 58,
+          "state": "skipped",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 59,
+          "state": "skipped",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 60,
+          "state": "skipped",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 61,
+          "state": "skipped",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 62,
+          "state": "skipped",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 63,
+          "state": "skipped",
           "branch": null,
           "pullRequests": []
         }
