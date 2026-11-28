@@ -82,7 +82,7 @@ Buttons from other plugins come after these, in Obsidian's order. The order is s
 
 **UI-19.** In the file explorer, `index.md` and `instructions.md` at the vault root and directly inside a model folder are shown in bold, with an icon to the left of the name: a house for index, a scroll for instructions. Names match ignoring case. Why: they are the entry point and the rules of each part of the model, and must be found at a glance.
 
-**UI-40.** In the file explorer, each model folder (REPO-2 in [[Repositories]]) shows the commit history icon to the left of its name. It's the same icon as the commit history view in the right sidebar (UI-5): Lucide's `history`. It sits where the index and instructions icons sit (UI-19), at the same size, in the text colour. The folder's name keeps its normal weight. Why: a model folder is the theory of one repository, and it must stand out from plain folders of notes.
+**UI-40.** In the file explorer, each model folder (REPO-2 in [[Repositories]]) shows the git branch icon to the left of its name. It's the same icon as each repository's card on the Repositories page: Lucide's `git-branch`. It sits where the index and instructions icons sit (UI-19), at the same size, in the text colour. The folder's name keeps its normal weight. Why: a model folder is the theory of one repository, and it must stand out from plain folders of notes.
 
 **UI-41.** A folder counts as a model folder only while the project folder holds a git repository with exactly its name, matching case. A folder at the vault root with no such repository, and every folder below the root, shows no icon. When no project folder is set, no folder shows the icon. Why: the icon must say the folder has code behind it, never guess.
 
