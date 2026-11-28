@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "suj9yc",
+  "compiledBy": {
+    "name": "imtiazkun",
+    "email": "alshahriar.me@gmail.com"
+  },
+  "startedAt": "2026-11-28T09:32:29.503Z",
+  "finishedAt": "2026-11-28T09:32:46.798Z",
+  "agent": "claude",
+  "model": null,
+  "effort": null,
+  "from": "605a1bcdd9950d3b29f41528e366d8133be09188",
+  "to": "3713c3c1a1e650c7b5d2b9da41023934b3635616",
+  "markerMoved": true,
+  "status": "failed",
+  "summary": "This revision changes only UI-40: model folders in the file explorer now show Lucide's `git-branch` icon instead of `history`. The code already does this. `src/explorer.ts` sets `MODEL_FOLDER_ICON = [\"git-branch\"]`, which is the same icon as the cards on the Repositories page, so there's no work to plan.",
+  "problems": [
+    {
+      "problem": "These repositories changed during the compile: obsidian-plugin. A compile never changes code, so check them.",
+      "anchors": []
+    }
+  ],
+  "questions": [],
+  "revisions": [
+    {
+      "hash": "3713c3c1a1e650c7b5d2b9da41023934b3635616",
+      "author": "imtiazkun",
+      "date": "2026-11-28T09:31:22.000Z",
+      "subject": "Show the git branch icon on model folders"
+    }
+  ],
+  "code": [
+    {
+      "repo": "obsidian-plugin",
+      "branch": "main",
+      "commit": "04454a77f77688d184eb5b4c2fee5e74c89338e9",
+      "source": "origin",
+      "url": "https://github.com/imtiazkun/theory-obsidian/commit/04454a77f77688d184eb5b4c2fee5e74c89338e9"
+    }
+  ],
+  "issues": [],
+  "recompileOf": null,
+  "recompiledBy": null,
+  "builds": [],
+  "pullRequests": []
+}
