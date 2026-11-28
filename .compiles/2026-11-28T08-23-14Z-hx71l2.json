@@ -410,5 +410,12 @@
       ]
     }
   ],
-  "pullRequests": []
+  "pullRequests": [
+    {
+      "repo": "obsidian-plugin",
+      "branch": "theory/epic-56-cheaper-compiles",
+      "base": "main",
+      "url": "https://github.com/imtiazkun/theory-obsidian/pull/71"
+    }
+  ]
 }
