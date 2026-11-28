@@ -73,26 +73,27 @@ A suggestion is ideation for the engineer. It is never model text. Why: the word
 
 **REP-25.** A build that reached the end of an epic shows a Create PR button for its epic branches (BLD-17 in [[Build]]), even when it skipped sub-issues (BLD-28). One issue and each sub-issue get their pull request from the build itself (BLD-14, BLD-16).
 
-**REP-26.** Create PR opens the Create PR page in a new tab. The page has a shared Title and Body, and one section per repository with commits:
+**REP-26.** Create PR opens the Create PR page in a new tab. The page has one section per repository with commits:
 - the repository name and `{compile branch} → {base}`
 - the commits on the compile branch
 - Base, a dropdown of the remote's branches, set to the compile branch's base
 - Draft, a toggle, off by default
 - Reviewers, GitHub usernames separated by commas, empty by default
-- that repository's own Title and Body
-- "Use the shared title and body", a toggle, off by default. Turning it on hides that repository's own Title and Body, and the shared ones are used instead.
+- that repository's Title and Body
 
-Why off: each repository refers to the epic differently (REP-27), so one body can't fit them all.
+The page has no shared Title or Body. Why: each repository refers to the epic differently (REP-27), and each pull request is reviewed on its own, so one body can't fit them all.
 
-**REP-27.** Every Title, the shared one included, defaults to the epic's title. A repository's Body defaults to "Closes #{epic number}" in the epic's repository, and "Part of {owner}/{name}#{epic number}" in the others (BLD-26 in [[Build]]). The shared Body defaults to "Part of {owner}/{name}#{epic number}".
+**REP-27.** Every Title defaults to the epic's title. A repository's Body defaults to "Closes #{epic number}" in the epic's repository, and "Part of {owner}/{name}#{epic number}" in the others (BLD-26 in [[Build]]).
 
-**REP-28.** Each Body box has a generate button with a sparkle, the same as the commit message (CMT-7). It runs Claude Code with no tools, using the model and effort in the Writing row of [[Settings]] (CFG-41). Claude gets the compile's summary, the revisions compiled, the problems and questions still open, and the changes for that repository (all repositories for the shared Body). The generated text replaces the box's text, and the engineer may edit it. Why no tools: the body is drawn from the report, and generating it must never change code or model.
+**REP-28.** Each Body box has a generate button with a sparkle, the same as the commit message (CMT-7). It runs Claude Code with no tools, using the model and effort in the Writing row of [[Settings]] (CFG-41). Claude gets the compile's summary, the revisions compiled, the problems and questions still open, and the changes for that repository. The generated text replaces the box's text, and the engineer may edit it. Why no tools: the body is drawn from the report, and generating it must never change code or model.
 
 **REP-29.** Create pushes each compile branch to its repository's `origin` and opens a pull request with `gh`, using that section's title, body, base, draft and reviewers. Once every pull request exists, each body gets a footer linking the vault revisions compiled and the pull requests in the other repositories. Why: a reviewer of one repository must find the rest of the same compile.
 
 **REP-30.** A repository without a GitHub `origin`, or a machine without a logged-in `gh`, shows the reason in its section and has no Create. The other repositories still work.
 
 **REP-31.** When a repository fails, its section shows "Couldn't create the pull request: {reason}" and keeps its fields, so Create can be tried again. Pull requests already created stay.
+
+**REP-58.** A repository whose compile branch already has a pull request on GitHub, open, draft or merged, gets no form and no Create. Its section says "Already has a pull request ({state}): {link}", a notice says the same, and the report keeps that pull request as if Create PR had opened it (REP-32). The page checks when it opens, and again when Create fails, so a pull request opened meanwhile, by a teammate or by hand, is shown instead of the error. A closed pull request doesn't count, so Create can open a new one. Why: GitHub refuses a second pull request from a branch, and the engineer must reach the one that exists, not read GitHub's error.
 
 **REP-32.** Once pull requests exist, the report lists each one with its repository, link and state: draft, open, merged or closed. The state refreshes as REP-34 says. Create PR is then hidden for those repositories.
 
