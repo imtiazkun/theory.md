@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "id": "hx71l2",
+  "compiledBy": {
+    "name": "imtiazkun",
+    "email": "alshahriar.me@gmail.com"
+  },
+  "startedAt": "2026-11-28T08:23:14.776Z",
+  "finishedAt": "2026-11-28T08:26:31.796Z",
+  "agent": "claude",
+  "model": null,
+  "effort": null,
+  "from": "65181dae1d1bf5a853f723cb9a45f2b277452c4e",
+  "to": "605a1bcdd9950d3b29f41528e366d8133be09188",
+  "markerMoved": true,
+  "status": "succeeded",
+  "summary": "Planned an epic of seven obsidian-plugin sub-issues that make compiles and builds cheaper: the marker moves when a report is written, a rule map plus scope and fixed context go into the prompt, each issue gets a Where, Check and price settings feed token costs, a question pass runs before the compile, and Create PR drops the shared title and body. A New repository form that refuses the name `model` is one more sub-issue. REP-58, UI-45 and REP-53 already match the code; one question asks about the default-branch fallback (CMP-87 vs CMP-88).",
+  "problems": [
+    {
+      "problem": "This compile's answer has no Where field, so each issue's Where (CMP-107) is written at the end of its body instead.",
+      "anchors": []
+    }
+  ],
+  "questions": [
+    {
+      "question": "CMP-87 says a repository that was never fetched is read from its local default branch. The new CMP-88 says the compile fails when neither GitHub nor origin/HEAD names a default branch, and a never-fetched repository has no origin/HEAD. When GitHub can't be reached and origin/HEAD isn't set, should the plugin fall back to the local default branch (main, then master) as the code does now, or fail with CMP-88's message?",
+      "notes": [
+        "obsidian-plugin/Compile.md"
+      ],
+      "anchors": [
+        {
+          "path": "obsidian-plugin/Compile.md",
+          "heading": "Code snapshot",
+          "quote": "When neither GitHub nor `origin/HEAD` names a default branch, or `git archive` fails, the compile doesn't start and the marker doesn't move"
+        },
+        {
+          "path": "obsidian-plugin/Compile.md",
+          "heading": "Code snapshot",
+          "quote": "When a repository has never been fetched, it comes from its local default branch."
+        }
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "hash": "984fe9173821926268bd62c33c45db4a46808bb3",
+      "author": "imtiazkun",
+      "date": "2026-11-27T23:04:39.000Z",
+      "subject": "Make compiles and builds cheaper"
+    },
+    {
+      "hash": "ab359e10a0cc5a32b5eb2421019c44bd30382146",
+      "author": "imtiazkun",
+      "date": "2026-11-27T23:08:21.000Z",
+      "subject": "Answer the questions from the last compile"
+    },
+    {
+      "hash": "0c9ce70eb53b3fd5a555ba1cedce41682ed8da10",
+      "author": "imtiazkun",
+      "date": "2026-11-28T07:38:08.000Z",
+      "subject": "Keep the action bar off tab pages' last button"
+    },
+    {
+      "hash": "605a1bcdd9950d3b29f41528e366d8133be09188",
+      "author": "imtiazkun",
+      "date": "2026-11-28T07:38:13.000Z",
+      "subject": "One title and body per pull request on Create PR"
+    }
+  ],
+  "code": [
+    {
+      "repo": "obsidian-plugin",
+      "branch": "main",
+      "commit": "1340ae0f4104cc809386b3224de5b70f5be9d859",
+      "source": "origin",
+      "url": "https://github.com/imtiazkun/theory-obsidian/commit/1340ae0f4104cc809386b3224de5b70f5be9d859"
+    }
+  ],
+  "issues": [
+    {
+      "repo": "obsidian-plugin",
+      "number": 56,
+      "kind": "epic",
+      "title": "Make compiles and builds cheaper and ask questions first",
+      "rules": [
+        "CMP-22",
+        "REP-48",
+        "REP-49",
+        "CMP-10",
+        "CMP-11",
+        "CMP-12",
+        "CMP-92",
+        "CMP-93",
+        "CMP-94",
+        "CMP-95",
+        "CMP-96",
+        "CMP-97",
+        "CMP-98",
+        "CMP-106",
+        "CMP-15",
+        "CMP-59",
+        "CMP-107",
+        "CMP-108",
+        "BLD-20",
+        "BLD-29",
+        "CFG-41",
+        "CFG-43",
+        "CFG-46",
+        "CFG-47",
+        "CFG-48",
+        "REP-56",
+        "REP-57",
+        "UI-16",
+        "CMP-99",
+        "CMP-100",
+        "CMP-101",
+        "CMP-102",
+        "CMP-103",
+        "CMP-104",
+        "CMP-105",
+        "CMP-109",
+        "CMP-110",
+        "REP-55",
+        "HOOK-3",
+        "UI-3",
+        "REP-26",
+        "REP-27",
+        "REP-28",
+        "REPO-14"
+      ],
+      "shortName": "cheaper-compiles",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/56",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 57,
+      "kind": "issue",
+      "title": "Move the marker when the shared report is written",
+      "rules": [
+        "CMP-22",
+        "REP-48",
+        "REP-49"
+      ],
+      "shortName": "marker-on-written-report",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/57",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 58,
+      "kind": "issue",
+      "title": "Send a rule map, scope and fixed context with the compile",
+      "rules": [
+        "CMP-10",
+        "CMP-11",
+        "CMP-12",
+        "CMP-92",
+        "CMP-93",
+        "CMP-94",
+        "CMP-95",
+        "CMP-96",
+        "CMP-97",
+        "CMP-98",
+        "CMP-106"
+      ],
+      "shortName": "rule-map-scope-context",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/58",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 59,
+      "kind": "issue",
+      "title": "Give each planned issue a Where and build from it",
+      "rules": [
+        "CMP-15",
+        "CMP-59",
+        "CMP-107",
+        "CMP-108",
+        "BLD-20",
+        "BLD-29"
+      ],
+      "shortName": "issue-where",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/59",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 60,
+      "kind": "issue",
+      "title": "Add the Check row, prices and token costs",
+      "rules": [
+        "CFG-41",
+        "CFG-43",
+        "CFG-46",
+        "CFG-47",
+        "CFG-48",
+        "REP-56",
+        "REP-57",
+        "UI-16"
+      ],
+      "shortName": "check-row-and-costs",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/60",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 61,
+      "kind": "issue",
+      "title": "Run a question pass before the compile proper",
+      "rules": [
+        "CMP-99",
+        "CMP-100",
+        "CMP-101",
+        "CMP-102",
+        "CMP-103",
+        "CMP-104",
+        "CMP-105",
+        "CMP-109",
+        "CMP-110",
+        "REP-55",
+        "HOOK-3",
+        "UI-3"
+      ],
+      "shortName": "question-pass",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/61",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 62,
+      "kind": "issue",
+      "title": "Drop the shared title and body from the Create PR page",
+      "rules": [
+        "REP-26",
+        "REP-27",
+        "REP-28"
+      ],
+      "shortName": "create-pr-per-repo-body",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/62",
+      "continues": null
+    },
+    {
+      "repo": "obsidian-plugin",
+      "number": 63,
+      "kind": "issue",
+      "title": "Refuse the name model for a new repository",
+      "rules": [
+        "REPO-14"
+      ],
+      "shortName": "reserve-model-repo-name",
+      "url": "https://github.com/imtiazkun/theory-obsidian/issues/63",
+      "continues": null
+    }
+  ],
+  "recompileOf": null,
+  "recompiledBy": null,
+  "builds": [],
+  "pullRequests": []
+}
