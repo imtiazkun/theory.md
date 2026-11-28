@@ -19,6 +19,10 @@
     {
       "problem": "This compile's answer has no Where field, so each issue's Where (CMP-107) is written at the end of its body instead.",
       "anchors": []
+    },
+    {
+      "problem": "You cancelled the build of obsidian-plugin#57.",
+      "anchors": []
     }
   ],
   "questions": [
@@ -256,6 +260,67 @@
   ],
   "recompileOf": null,
   "recompiledBy": null,
-  "builds": [],
+  "builds": [
+    {
+      "builtBy": {
+        "name": "imtiazkun",
+        "email": "alshahriar.me@gmail.com"
+      },
+      "startedAt": "2026-11-28T08:27:05.977Z",
+      "finishedAt": "2026-11-28T09:18:26.054Z",
+      "status": "cancelled",
+      "issues": [
+        {
+          "repo": "obsidian-plugin",
+          "number": 57,
+          "state": "failed",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 58,
+          "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 59,
+          "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 60,
+          "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 61,
+          "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 62,
+          "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        },
+        {
+          "repo": "obsidian-plugin",
+          "number": 63,
+          "state": "waiting",
+          "branch": null,
+          "pullRequests": []
+        }
+      ]
+    }
+  ],
   "pullRequests": []
 }
